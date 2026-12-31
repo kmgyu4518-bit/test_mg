@@ -99,6 +99,8 @@ dd{margin:0;color:var(--mute)}
 .nitem h3{margin:0 0 4px;font-size:17px}
 .nitem p{margin:0;color:var(--mute);font-size:15px}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
+.bl2{display:inline-flex;align-items:center;text-decoration:none}
+#qu,#qr{flex:1 1 260px}
 .empty{padding:28px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:8px}
 form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin-top:10px}
 .btn{font:700 15px "Noto Sans KR";background:var(--red);color:#fff;border:0;border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
@@ -107,8 +109,13 @@ footer{background:var(--od);color:var(--odink);font-size:14px}
 @media(max-width:600px){.nitem{grid-template-columns:1fr;gap:4px}dl{grid-template-columns:1fr}dd{margin-bottom:6px}.stamp{display:none}}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card.hit{animation:hit 1.2s}@keyframes hit{0%{box-shadow:0 0 0 4px var(--red)}100%{box-shadow:0 0 0 0 transparent}}}
 .hp .pic{margin:0;height:100%;background:none;border:0;border-radius:0}
+.hp .pic.ph{height:100%}
 .hp .pic svg{height:100%;width:100%;filter:none}
 .hp{aspect-ratio:120/112}
+#gi .pic{height:240px}
+.pic.ph{overflow:hidden}
+.pic.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cr{font-size:12px;color:var(--mute);overflow-wrap:anywhere}
 .cat{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;text-align:left;background:none}
 </style>
 <style>:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -140,7 +147,7 @@ h2{font-weight:400;text-transform:uppercase;letter-spacing:.01em}
 </head>
 <body>
 <nav aria-label="챕터"><div class="navw"><a class="logo" href="#heritage">AMEKAJI ARCHIVE</a><div id="nav">
-<a href="#heritage">1 Heritage</a><a href="#items">2 Items</a><a href="#brands">3 Brands</a><a href="#shops">4 Shops</a><a href="#news">5 News</a></div></div></nav>
+<a href="#heritage">1 Heritage</a><a href="#items">2 Items</a><a href="#brands">3 Brands</a><a href="#shops">4 Shops</a><a href="#used">5 Used</a><a href="#reviews">6 Reviews</a><a href="#news">7 News</a></div></div></nav>
 <section class="heroA top-only"><div class="ha-txt"><h1>Amekaji<br>Archive.</h1>
 <p class="ser">Military, denim<br>&amp; western.</p>
 <div class="stats"><span><b data-count="items"></b>아이템</span><span><b data-count="brands"></b>브랜드</span><span><b data-count="shops"></b>판매처</span></div></div>
@@ -195,23 +202,45 @@ h2{font-weight:400;text-transform:uppercase;letter-spacing:.01em}
   </div>
 </section>
 
+<section id="s-used" class="sec">
+  <h2>Used</h2>
+  <p class="lead">찾는 브랜드나 모델을 넣으면 국내외 중고 플랫폼의 현재 검색 결과로 바로 이동합니다. 아래 목록은 2026.12.31에 웹 검색으로 확인한 매물입니다.</p>
+  <div class="tools"><input id="qu" type="search" placeholder="예: 버즈릭슨 N-1, 레드윙 875" aria-label="중고 매물 검색"></div>
+  <div id="uf" class="tools"></div>
+  <div class="grid" id="gu"></div>
+  <p class="note">가격은 판매자가 올린 호가(원)이고 실거래가가 아닙니다. 이미 팔렸거나 가격이 바뀌었을 수 있으니 링크에서 판매 여부, 실측, 정품 여부를 확인하세요. 후루츠패밀리 검색은 구글 검색으로 열립니다.</p>
+</section>
+
+<section id="s-reviews" class="sec">
+  <h2>Reviews</h2>
+  <p class="lead">구매 전에 볼 만한 국내 후기입니다. 고아캐드 카페와 블로그 글은 네이버 검색으로 연결됩니다.</p>
+  <div class="tools"><input id="qr" type="search" placeholder="예: 웨어하우스 데님 사이즈" aria-label="후기 검색"></div>
+  <div id="rf" class="tools"></div>
+  <div class="news" id="gr"></div>
+  <p class="note">영상 설명은 제목과 소개글 기준으로 적었습니다. 고아캐드(GOCD)는 2010년에 열린 네이버 남성 캐주얼 카페이며, 일부 글은 회원만 볼 수 있습니다.</p>
+</section>
+
 <section id="s-news" class="sec">
   <h2>News</h2>
-  <p class="lead">기준일 2026.11.23. 최근 확인한 소식이며 최신 날짜가 위에 있습니다.</p>
+  <p class="lead">기준일 2026.12.31. 최근 확인한 소식이며 최신 날짜가 위에 있습니다.</p>
   <div class="news" id="gn"></div>
   <p class="note">이 페이지는 실시간으로 갱신되지 않습니다. 새 소식은 요청하시면 확인해서 추가합니다.</p>
 </section>
 
 </div></main>
-<footer class="band"><div class="wrap">개인 아카이브용 페이지 · 브랜드 설명과 연도는 공개 자료 기준이며, 연도가 불확실한 항목은 시기로만 적었습니다.</div></footer>
+<footer class="band"><div class="wrap">개인 아카이브용 페이지 · 브랜드 설명과 연도는 공개 자료 기준이며, 연도가 불확실한 항목은 시기로만 적었습니다. 아이템 사진은 위키미디어 공용의 자유 이용 사진이며 카드에 작가와 라이선스를 표시했습니다(크기 조정, 일부 잘라 표시).</div></footer>
 
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const G=n=>'https://www.google.com/search?q='+encodeURIComponent(n);
 const P=n=>'https://www.pinterest.com/search/pins/?q='+encodeURIComponent(n);
-const U=[['번개장터',n=>'https://m.bunjang.co.kr/search/products?q='+encodeURIComponent(n)],['메루카리',n=>'https://jp.mercari.com/search?keyword='+encodeURIComponent(n)],['eBay',n=>'https://www.ebay.com/sch/i.html?_nkw='+encodeURIComponent(n)]];
-const used=n=>'<div class="used">중고 매물: '+U.map(([l,f])=>`<a class="lnk" href="${f(n)}" target="_blank" rel="noopener">${l} ↗</a>`).join(' ')+'</div>';
+const E=encodeURIComponent;
+const U=[['번개장터',(k,n)=>'https://m.bunjang.co.kr/search/products?q='+E(k)],['후루츠패밀리',(k,n)=>'https://www.google.com/search?q='+E('site:fruitsfamily.com '+k)],['메루카리',(k,n)=>'https://jp.mercari.com/search?keyword='+E(n)+'&status=on_sale'],['eBay',(k,n)=>'https://www.ebay.com/sch/i.html?_nkw='+E(n)]];
+const RV=[['유튜브',k=>'https://www.youtube.com/results?search_query='+E(k+' 리뷰')],['고아캐드·카페',k=>'https://search.naver.com/search.naver?ssc=tab.cafe.all&query='+E(k+' 고아캐드')],['블로그',k=>'https://search.naver.com/search.naver?ssc=tab.blog.all&query='+E(k+' 후기')]];
+const ln=(l,h)=>`<a class="lnk" href="${esc(h)}" target="_blank" rel="noopener">${l} ↗</a>`;
+/* k: Korean query for Korean sites, n: English query for Mercari and eBay */
+const used=(k,n)=>'<div class="used">중고 매물: '+U.map(([l,f])=>ln(l,f(k,n))).join(' ')+'</div><div class="used">착용 후기: '+RV.map(([l,f])=>ln(l,f(k))).join(' ')+'</div>';
 let fav=[];try{fav=JSON.parse(localStorage.getItem('amk_fav')||'[]')}catch(e){}
 let mine=[];try{mine=JSON.parse(localStorage.getItem('amk_shops')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('amk_fav',JSON.stringify(fav));localStorage.setItem('amk_shops',JSON.stringify(mine))}catch(e){}};
@@ -247,7 +276,17 @@ const ITEMS=[
 {id:'silver',n:'Navajo · Hopi Silver',k:'나바호·호피 실버 주얼리',c:'웨스턴',e:'19세기 말부터',o:'미국 남서부 원주민',s:'은과 터키석을 쓰는 수공 주얼리. 웨스턴과 아메카지 스타일링의 마무리입니다.',p:['콘초 벨트, 뱅글, 반지','터키석','스탬프 문양'],r:['Goro\'s','First Arrow\'s','빈티지 원주민 제작품']},
 {id:'loop',n:'Loopwheel Sweat',k:'루프휠 스웨트셔츠',c:'워크',e:'20세기 중반 방식',o:'미국 스웨트 원형',s:'느리게 짜는 구형 편직기로 만든 원단. 옆선 봉제가 없는 튜브 형태로 나옵니다.',p:['옆선 없는 몸판','V 가제트','부드럽고 탄탄한 촉감'],r:['Warehouse','The Real McCoy\'s','Wonder Looper','Buzz Rickson\'s']},
 {id:'wallet',n:'Trucker Wallet & Chain',k:'트러커 월렛 · 월렛 체인',c:'부츠·악세사리',e:'20세기 중반',o:'트럭 운전사·바이커',s:'긴 가죽 지갑을 체인으로 벨트에 연결하는 스타일.',p:['두꺼운 가죽','체인 클립'],r:['Flat Head','Freewheelers']},
-{id:'bandana',n:'Bandana',k:'반다나',c:'부츠·악세사리',e:'19세기부터',o:'노동자·카우보이',s:'먼지를 막고 땀을 닦던 사각 면 스카프.',p:['페이즐리 문양','목에 두르거나 뒷주머니에'],r:['Warehouse','The Real McCoy\'s']}
+{id:'bandana',n:'Bandana',k:'반다나',c:'부츠·악세사리',e:'19세기부터',o:'노동자·카우보이',s:'먼지를 막고 땀을 닦던 사각 면 스카프.',p:['페이즐리 문양','목에 두르거나 뒷주머니에'],r:['Warehouse','The Real McCoy\'s']},
+{id:'a1',n:'Type A-1',k:'A-1 플라이트 재킷',c:'밀리터리',y:1927,e:'1927년 채용',o:'미 육군항공대',s:'A-2보다 앞선 버튼 여밈 가죽 플라이트 재킷입니다.',p:['버튼 여밈','니트 칼라·커프·밑단','플랩 포켓'],r:['Buzz Rickson\'s','The Real McCoy\'s','Eastman']},
+{id:'m41',n:'M-1941 (Parsons)',k:'M-41 필드 재킷',c:'밀리터리',y:1941,ap:1,e:'1941년 전후',o:'미 육군',s:'파슨스 소장이 제안한 민간 재킷을 바탕으로 만든 2차대전 초기 야전 재킷. M-1943으로 대체됐습니다.',p:['짧은 기장의 코튼 겉감','울 안감','지퍼와 버튼 이중 여밈'],r:['Buzz Rickson\'s','The Real McCoy\'s']},
+{id:'l2b',n:'L-2B',k:'L-2B 플라이트 재킷',c:'밀리터리',y:1954,ap:1,e:'1950년대',o:'미 공군',s:'L-2A의 뒤를 이은 가벼운 나일론 플라이트 재킷. 1970년대 후반까지 쓰였습니다.',p:['충전재가 얇은 나일론','어깨 견장','니트 칼라·커프'],r:['Buzz Rickson\'s','The Real McCoy\'s','Alpha Industries']},
+{id:'cwu',n:'CWU-45/P',k:'CWU-45/P 플라이트 재킷',c:'밀리터리',e:'1970년대',o:'미군 항공 승무원',s:'나일론 재킷의 뒤를 이은 방염 소재 플라이트 재킷. 도입 연도는 1972~77년으로 자료마다 다릅니다.',p:['방염 아라미드 겉감','천으로 된 큰 칼라','앞판 대형 플랩 포켓'],r:['Alpha Industries','Buzz Rickson\'s']},
+{id:'suka',n:'Souvenir Jacket',k:'스카잔',c:'밀리터리',y:1946,ap:1,e:'2차대전 직후',o:'일본 주둔 미군',s:'주둔 미군이 기념품으로 맞춘 자수 재킷. 이름은 요코스카에서 왔다는 설이 대표적입니다.',p:['용·호랑이·독수리 자수','광택 새틴 원단','리버시블이 많음'],r:['Tailor Toyo','The Real McCoy\'s','Toys McCoy']},
+{id:'cruiser',n:'Mackinaw Cruiser',k:'맥키노 크루저',c:'워크',y:1914,e:'1914년 특허',o:'필슨',s:'벌목할 숲을 조사하던 팀버 크루저를 위한 울 재킷. 1914년 3월 3일 특허를 받았습니다.',p:['두꺼운 맥키노 울','앞면 다중 포켓','등판 전체 수납 포켓'],r:['Filson']},
+{id:'bean',n:'Bean Boots',k:'빈 부츠',c:'부츠·악세사리',y:1912,e:'1912년',o:'엘엘빈',s:'고무 바닥에 가죽 갑피를 붙인 사냥 부츠. 처음 이름은 메인 헌팅 슈였습니다.',p:['고무 하부와 가죽 갑피','체인 패턴 밑창','트리플 스티치'],r:['L.L.Bean']},
+{id:'allstar',n:'Chuck Taylor All Star',k:'컨버스 올스타',c:'부츠·악세사리',y:1917,e:'1917년',o:'컨버스',s:'농구화로 출발한 캔버스 스니커즈. 데님과 군용 치노에 두루 맞춥니다.',p:['캔버스 갑피','고무 토캡','발목 원형 패치'],r:['Converse','Moonstar']},
+{id:'g9',n:'Baracuta G9',k:'해링턴 재킷',c:'워크',y:1937,e:'1937년',o:'바라쿠타',s:'맨체스터의 바라쿠타가 만든 골프용 점퍼. 9는 골프장 9홀에서 왔고, 해링턴이라는 별명은 1960년대에 붙었습니다.',p:['서서 닫히는 짧은 칼라','니트 커프·밑단','우산 모양 등판 요크'],r:['Baracuta']},
+{id:'rw',n:'Champion Reverse Weave',k:'리버스 위브 스웨트',c:'워크',y:1938,e:'1938년 특허',o:'챔피언',s:'원단을 가로 방향으로 돌려 재단해 세로 수축을 줄인 스웨트셔츠. 1952년에 옆판 관련 특허가 추가됐습니다.',p:['가로 방향 원단 사용','옆구리 립 패널','두꺼운 헤비웨이트'],r:['Champion','Warehouse']}
 ];
 
 const BRANDS=[
@@ -367,9 +406,38 @@ const BRANDS=[
 ['Barbour','바버','UK','아웃도어','1894년 창업. 왁스 재킷.'],
 ['Aero Leather','에어로 레더','UK','가죽','스코틀랜드. 가죽 재킷.'],
 ['Private White V.C.','프라이빗 화이트','UK','아우터','맨체스터 생산 아우터.'],
-['Merz b. Schwanen','메르츠 비 슈바넨','DE','루프휠','독일. 루프휠 저지 티셔츠.']
+['Merz b. Schwanen','메르츠 비 슈바넨','DE','루프휠','독일. 루프휠 저지 티셔츠.'],
+['Visvim','비즈빔','JP','크래프트·아메리카나','나카무라 히로키 설립. 천연 염색 등 일본 공예와 미국 원주민·워크 원형을 섞은 고가 라인.'],
+['Neighborhood','네이버후드','JP','바이커·데님','1994년 다키자와 신스케 설립. 모터사이클과 밀리터리 기반 스트리트.'],
+['WTAPS','더블탭스','JP','밀리터리','니시야마 데쓰 설립. 밀리터리 기반 스트리트.'],
+['Tenderloin','텐더로인','JP','워크','미국 워크웨어에서 영향을 받은 도쿄 브랜드.'],
+['Stevenson Overall Co.','스티븐슨 오버롤','JP','데님·워크','20세기 초 미국 워크웨어 상표를 2005년에 되살린 브랜드. 전량 일본 생산.'],
+['The Strike Gold','스트라이크 골드','JP','데님','오카야마 셀비지 데님. Self Edge 취급.'],
+['nanamica','나나미카','JP','아웃도어','혼마 에이이치로 설립. 클래식 캐주얼에 기능성 소재를 결합.'],
+['A.PRESSE','아프레세','JP','빈티지','빈티지 원형을 고급 소재로 다시 만드는 라인.'],
+['Kato','카토','US','데님','LA. 신축성 셀비지 데님. FW26 아우터 라인 확대.'],
+['Rogue Territory','로그 테리토리','US','데님·워크','LA. 셀비지 데님과 서플라이 재킷.'],
+['Freenote Cloth','프리노트 클로스','US','데님·웨스턴','콜로라도 두랑고. 웨스턴 무드 데님.'],
+['Converse','컨버스','US','스니커즈','척 테일러 올스타(1917).'],
+['Nick\'s Boots','닉스 부츠','US','부츠','스포캔. 수제 워크 부츠.'],
+['Thorogood','쏘로굿','US','부츠','위스콘신. 모카신 토 워크 부츠.'],
+['Pike Brothers','파이크 브라더스','DE','데님·밀리터리','독일. 1900년대 전반 워크·밀리터리 복각.'],
+['Indigofera','인디고페라','SE','데님·울','스웨덴. 데님과 울 블랭킷.'],
+['Naked & Famous','네이키드 앤 페이머스','CA','데님','몬트리올. 일본 원단 셀비지 데님.'],
+['Levi\'s','리바이스','US','데님·웨스턴','1853년 창업. 501과 트러커 재킷의 원조. 복각 라인은 LVC.'],
+['Ariat','아리아트','US','웨스턴 부츠','1993년 설립. 승마·카우보이 부츠와 웨스턴 의류.'],
+['Rock & Roll Denim','락앤롤 데님','US','웨스턴·데님','로데오 무드의 웨스턴 데님과 셔츠.'],
+['Panhandle Slim','팬핸들 슬림','US','웨스턴','스냅 웨스턴 셔츠 중심.'],
+['Ely Cattleman','일라이 캐틀맨','US','웨스턴','1878년부터 이어진 상표. 합리적 가격의 웨스턴 셔츠.'],
+['Baracuta','바라쿠타','UK','아우터','1937년 맨체스터 설립. 해링턴 재킷 G9의 원조.'],
+['Timberland','팀버랜드','US','워크·부츠','노란 6인치 워터프루프 부츠로 유명.'],
+['Wolverine','울버린','US','워크·부츠','1883년 창업. 1000 마일 부츠.'],
+['Le Laboureur','르 라부뢰르','FR','워크','프랑스 워크 재킷과 몰스킨 의류.'],
+['Le Mont Saint Michel','르 몽 생 미셸','FR','워크','1913년 프랑스 퐁토르송에서 시작한 워크 재킷 브랜드.'],
+['Stan Ray','스탠레이','US','워크·밀리터리','텍사스 기반. 퍼티그 팬츠와 페인터 팬츠.']
 ];
-const CN={KR:'한국',JP:'일본',CN:'중국',US:'미국',UK:'영국',FR:'프랑스',CA:'캐나다',DE:'독일',HK:'홍콩'};
+const UQ={"silver": "나바호 실버", "hickory": "히코리 오버롤", "chore": "칼하트 초어 코트", "wallet": "트러커 월렛", "westsh": "웨스턴 셔츠 스냅", "hat": "스텟슨 카우보이 햇", "cboot": "카우보이 부츠", "eng": "엔지니어 부츠", "allstar": "컨버스 척70", "bean": "엘엘빈 빈 부츠", "rw": "챔피언 리버스위브", "loop": "루프휠 스웨트", "bandana": "빈티지 반다나", "875": "레드윙 875", "13mwz": "랭글러 13MWZ", "perf": "쇼트 퍼펙토", "suka": "테일러토요 스카잔", "cruiser": "필슨 크루저", "storm": "리 스톰라이더", "g9": "바라쿠타 G9", "s501": "대전 모델 데님", "501": "리바이스 501 빈티지", "t1": "리바이스 506", "t2": "리바이스 507", "t3": "리바이스 557", "chambray": "버즈릭슨 샴브레이", "pea": "버즈릭슨 피코트", "cwu": "CWU-45", "a2": "버즈릭슨 A-2", "b3": "버즈릭슨 B-3", "tanker": "버즈릭슨 탱커", "n1": "버즈릭슨 N-1", "m43": "버즈릭슨 M-43", "g1": "버즈릭슨 G-1", "m51": "M-51 파카", "ma1": "버즈릭슨 MA-1", "n3b": "버즈릭슨 N-3B", "m65": "M-65 필드 재킷", "a1": "버즈릭슨 A-1", "m41": "버즈릭슨 M-41", "l2b": "버즈릭슨 L-2B"};
+const CN={KR:'한국',JP:'일본',CN:'중국',US:'미국',UK:'영국',FR:'프랑스',CA:'캐나다',DE:'독일',HK:'홍콩',SE:'스웨덴'};
 
 const SHOPS=[
 {g:'국내',n:'세미베이스먼트 제너럴 스토어',bl:['Bird Note','Black Sign','Bluco','Calee','Churchill Gloves','Cushman','Dry Bones','Gladhand & Co','Jelado','John Gluckow','John Lofgren Bootmaker','Merz b. Schwanen','Pherrow\'s','Radiall','Raggy Clothing','Rainbow Country','Rats','Samurai Jeans','Sugar Cane','Tailor Toyo','The Flat Head','Toys McCoy','Trophy Clothing','Tuf-Nut','Two Moon','Vasco','Warehouse','Weirdo','Wesco','Whitesville'],u:'https://semibasement.com/',a:'서울 강남구 신사동 (지하 1층)',b:'Jelado, Samurai Jeans, Trophy Clothing, Rainbow Country, Sugar Cane, Cushman, Raggy Clothing',m:'회기동 빈티지 숍 세미베이스먼트(semibasement.co.kr)와는 다른 곳입니다.'},
@@ -378,7 +446,7 @@ const SHOPS=[
 {g:'국내',n:'모드맨',bl:['Full Count','Buzz Rickson\'s','Warehouse','Sugar Cane','The Flat Head','Trophy Clothing','Pherrow\'s','Whitesville','Tailor Toyo','Viberg','Yuketen','Willis & Geiger','Wonder Looper','Velva Sheen','Tuf-Nut','Weirdo','Gladhand & Co','Black Sign','Dehen 1920','Addict Clothes','Anachronorm','Dubble Works','Nigel Cabourn','Remi Relief','Anatomica','Barns Outfitters','Big Yank','Colimbo','Japan Blue Jeans','John Gluckow','Momotaro Jeans','orSlow','Rocky Mountain Featherbed','Clinch','Post O\'Alls','Red Wing'],u:'https://mode-man.com/',a:'홍대 플래그십, 더현대 매장',b:'Warehouse, Buzz Rickson\'s, Sugar Cane, Full Count, The Flat Head, Pherrow\'s, Viberg, Post O\'Alls, Red Wing',m:'주간 입고 예정 브랜드를 스케줄 게시판에 공개',x:['입고 스케줄','https://mode-man.com/category/schedule/851/']},
 {g:'일본',n:'히노야 (Hinoya)',bl:['Pure Blue Japan','Oni Denim','Boncoura','Denime','Momotaro Jeans'],u:'https://hinoya.shop/en/',a:'도쿄 우에노 아메요코',b:'Pure Blue Japan, Oni Denim, Boncoura, Denime, Momotaro',m:'해외 배송 FedEx·DHL. 주말·일본 공휴일 주문은 다음 영업일 출고'},
 {g:'일본',n:'오카야마 데님',u:'https://www.okayamadenim.com/',a:'도쿄 메구로 아오바다이',b:'일본 데님·헤비 티셔츠 셀렉트',m:'150달러 이상 해외 특급배송 무료, 미만은 25달러'},
-{g:'미국',n:'Self Edge',bl:['Iron Heart','Pure Blue Japan','Samurai Jeans'],u:'https://www.selfedge.com/',a:'샌프란시스코, 뉴욕, LA, 포틀랜드, 멕시코, 오스틴',b:'Iron Heart, Pure Blue Japan, Samurai, Strike Gold',m:'2006년 설립. 별주 협업 진이 많음'},
+{g:'미국',n:'Self Edge',bl:['Iron Heart','Pure Blue Japan','Samurai Jeans','The Strike Gold'],u:'https://www.selfedge.com/',a:'샌프란시스코, 뉴욕, LA, 포틀랜드, 멕시코, 오스틴',b:'Iron Heart, Pure Blue Japan, Samurai, Strike Gold',m:'2006년 설립. 별주 협업 진이 많음'},
 {g:'미국',n:'Standard & Strange',u:'https://standardandstrange.com/',a:'버클리, 산타페, 뉴욕',b:'일본 셀비지 데님, 부츠, 아메리카나 워크웨어',m:'2012년 오클랜드에서 시작'},
 {g:'영국',n:'Clutch Cafe',bl:['Buzz Rickson\'s','The Real McCoy\'s'],u:'https://clutchcafe.com/',a:'런던',b:'일본 아메카지 브랜드 (Buzz Rickson\'s, Real McCoy\'s 등)',m:'일본 잡지 Clutch와 연계된 매장'},
 {g:'영국',n:'Rivet & Hide',u:'https://rivetandhide.com/',a:'런던, 맨체스터',b:'희소 데님과 일본 브랜드',m:''},
@@ -389,6 +457,13 @@ const SHOPS=[
 const SG=['국내','일본','미국','영국','중고·리셀'];
 
 const NEWS=[
+['2027.01.02','테일러 토요 벨벳틴 스카잔 (TT16062-119)','발매 예정. 1950년대 중반 스타일, 실버 드래곤·골드 타이거와 이글 리버시블. 한정판.','https://www.tailortoyo.jp/news/2396/'],
+['2026.12.26','gold MA-1 빈티지 워시드 (GL15728H)','입고 예정으로 공지. 클라이마실드 충전재를 넣은 MA-1. 토요 엔터프라이즈의 gold 라인.','https://gold-toyoenterprise.jp/products/gl15728h'],
+['2026.12.25','버즈릭슨 덱 훅 재킷 NAVY DEPARTMENT (BR16026)','일본 공식 온라인스토어 입고. 해군 덱 재킷.','https://store.toyo-enterprise.co.jp/shopdetail/000000003688/'],
+['2026.12.25','슈가케인 인디고 트위드 스포츠 재킷 (SC16051)','일본 공식 온라인스토어 입고. Fiction Romance 라인, 16.7oz.','https://store.toyo-enterprise.co.jp/shopdetail/000000003825/'],
+['2026.12.22','버즈릭슨 N-2B (BR15931)','일본 공식 온라인스토어 입고. B. Rickson Flight Wear Company 모델.','https://store.toyo-enterprise.co.jp/shopdetail/000000003683/'],
+['2026.12.17','버즈릭슨 윌리엄 깁슨 블랙 B-10 (BR16028)','일본 공식 온라인스토어 입고.','https://store.toyo-enterprise.co.jp/shopdetail/000000003722/'],
+['2026.12.16','버즈릭슨 미 해병대 P-44 위장 재킷 (BR15884)','일본 공식 온라인스토어 입고. 헤링본 원단.','https://store.toyo-enterprise.co.jp/shopdetail/000000003390/'],
 ['2026.11.19','Heddels 블랙프라이데이 세일 정리','진, 부츠, 셔츠, 재킷 할인을 매일 갱신하는 목록. 직구 타이밍 확인용.','https://www.heddels.com/sale-finder/shortlist/'],
 ['2026.11.18','Palomo 1953 핸드소운 컬렉션','엘살바도르 수제 신발 라인. 모카신 구조 로퍼, 보트슈, 호윈 크롬엑셀 캠프 러그, 부츠형 캠프 부티 4종.','https://www.heddels.com/2026/11/handmade-in-el-salvador-palomo-1953s-handsewn-collection/'],
 ['2026.11.16','아이언하트 FW26 N-1 덱 재킷 입고','버즈릭슨, 리얼맥코이, 휴스턴 N-1과 가격·판매처 비교. 리얼맥코이 네이비 N-1(MJ21105)은 초기형 고증으로 소개.','https://denimhunters.com/n1-deck-jackets/'],
@@ -485,14 +560,255 @@ const V={
  silver:['m','silver'],
  loop:['t',{c:'#9a9a94',rib:1,col:'rib',vg:1}],
  wallet:['m','wallet','#5a3a26'],
- bandana:['m','bandana','#b8281c']
+ bandana:['m','bandana','#b8281c'],
+ a1:['t',{c:'#7a4a28',rib:1,col:'rib',cl:'btn',pk:[[38,56,14,12,1],[68,56,14,12,1]]}],
+ m41:['t',{c:'#8d8257',col:'point',cl:'btn',short:1,pk:[[40,56,3,12],[77,56,3,12]]}],
+ l2b:['t',{c:SAGE,rib:1,col:'rib',cl:'zip',pk:[[38,58,14,12,1],[68,58,14,12,1]]}],
+ cwu:['t',{c:'#5f6b4c',rib:1,col:'point',cl:'zip',pk:[[38,56,16,16,1],[66,56,16,16,1]]}],
+ suka:['t',{c:'#7a1f2b',rib:1,col:'rib',cl:'zip',pk:[]}],
+ cruiser:['t',{c:'#8a2f2a',col:'point',cl:'btn',pk:[[40,36,14,13,1],[66,36,14,13,1],[38,62,16,16,1],[66,62,16,16,1]]}],
+ bean:['b',{c:'#8a5a32',t:'moc'}],
+ allstar:['b',{c:'#26324a',t:'moc'}],
+ g9:['t',{c:'#b89a6a',rib:1,col:'rib',cl:'zip',pk:[[38,56,12,14],[70,56,12,14]]}],
+ rw:['t',{c:'#8f9396',rib:1,col:'rib',vg:1}]
 };
+/* Photos: files in photos/, licence and author shown on each card. No entry = illustration. */
+const PHOTO={
+"a2": {
+"f": "a2.jpg",
+"alt": "2차대전 미 육군항공대 A-2 재킷 실물",
+"by": "Daderot",
+"lic": "CC0",
+"src": "https://commons.wikimedia.org/wiki/File:A-2_leather_flight_jacket%2C_Army_Air_Corps%2C_World_War_II%2C_owned_by_Lt._Col._W._C._Dale_-_Oregon_Air_and_Space_Museum_-_Eugene%2C_Oregon_-_DSC09892.jpg",
+"lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"pos": "top"
+},
+"b3": {
+"f": "b3.jpg",
+"alt": "2차대전 폭격기 승무원 시어링 재킷",
+"by": "WilliamFMeyer",
+"lic": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:B-17_Bomber_Pilot_Flight_Jacket.jpeg",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"ref": "2차대전 폭격기 승무원용 시어링 재킷"
+},
+"501": {
+"f": "501.jpg",
+"alt": "리바이스 501 뒷주머니와 빅E 레드탭",
+"by": "Olgierd Rudak",
+"lic": "CC0",
+"src": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg",
+"lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+},
+"s501": {
+"f": "s501.jpg",
+"alt": "셀비지 데님 밑단",
+"by": "Liface at English Wikipedia",
+"lic": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Selvagedenim.jpg",
+"lu": "http://creativecommons.org/licenses/by-sa/3.0/",
+"ref": "대전 모델이 아닌 일반 셀비지 데님"
+},
+"m43": {
+"f": "m43.jpg",
+"alt": "M-1943 필드 재킷 박물관 소장품",
+"by": "Anonyme",
+"lic": "CC0",
+"src": "https://commons.wikimedia.org/wiki/File:%28US%29_JACKET%2C_FIELD%2C_M-1943_%28STOCK_NO_55-J-190-55-J-192-98%29%2C_2002.1743.jpg",
+"lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"pos": "top"
+},
+"m41": {
+"f": "m41.jpg",
+"alt": "M-41 필드 재킷 박물관 소장품",
+"by": "Talon Zipper, fabricant",
+"lic": "CC0",
+"src": "https://commons.wikimedia.org/wiki/File:%28US%29_JACKET%2C_FIELD%2C_OD_%28SECOND_TYPE_-_STOCK_No_55-J-200-55-J-304%29%2C_2002.1766.jpg",
+"lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+},
+"m51": {
+"f": "m51.jpg",
+"alt": "M-51 피시테일 파카",
+"by": "Poema15",
+"lic": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:M-1951_PARKA_SHELL.JPG",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0",
+"pos": "top"
+},
+"m65": {
+"f": "m65.jpg",
+"alt": "M-65 필드 재킷",
+"by": "Godzilla0936",
+"lic": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:M-65_field_jacket.jpg",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"pos": "top"
+},
+"ma1": {
+"f": "ma1.jpg",
+"alt": "MA-1 플라이트 재킷",
+"by": "Spuggie",
+"lic": "CC BY 2.5",
+"src": "https://commons.wikimedia.org/wiki/File:MA-1_Jacket_in_petrol.jpg",
+"lu": "https://creativecommons.org/licenses/by/2.5",
+"ref": "현행 MA-1"
+},
+"cwu": {
+"f": "cwu.jpg",
+"alt": "알파 인더스트리 CWU-45 재킷",
+"by": "DirkF601",
+"lic": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Alpha_Ind_CWU_45%28N%29.JPG",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"ref": "알파 인더스트리 CWU 45(N), 민수용"
+},
+"g1": {
+"f": "g1.jpg",
+"alt": "홀로웨이 제독의 해군 가죽 플라이트 재킷",
+"by": "Naval History & Heritage Command from Washington, DC, USA",
+"lic": "CC BY 2.0",
+"src": "https://commons.wikimedia.org/wiki/File:2014.011.001_Flight_Jacket%2C_Admiral_James_L._Holloway_III_%2812485158844%29.jpg",
+"lu": "https://creativecommons.org/licenses/by/2.0"
+},
+"perf": {
+"f": "perf.jpg",
+"alt": "쇼트 퍼펙토 613",
+"by": "Rundvald",
+"lic": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:New-613-Schott_Perfecto-cut-out-and-shaded.jpg",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0"
+},
+"13mwz": {
+"f": "13mwz.jpg",
+"alt": "랭글러 카우보이 컷 13MWZ",
+"by": "Nord794ub",
+"lic": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Wrangler-13MWZ_IMG_20260121_212933.jpg",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0"
+},
+"875": {
+"f": "875.jpg",
+"alt": "레드윙 목토 부츠",
+"by": "A Continuous Lean",
+"lic": "CC BY 2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Red_Wing_AW11_red.jpg",
+"lu": "https://creativecommons.org/licenses/by/2.0",
+"ref": "875가 아닌 2011년 목토 모델"
+},
+"eng": {
+"f": "eng.jpg",
+"alt": "엔지니어 부츠", "pos": "bottom",
+"by": "Kal7 (talk) (Uploads)",
+"lic": "퍼블릭 도메인",
+"src": "https://commons.wikimedia.org/wiki/File:Engineer_boot.jpg"
+},
+"cboot": {
+"f": "cboot.jpg",
+"alt": "카우보이 부츠",
+"by": "User:SarahStierch",
+"lic": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Cowboy_boots_in_Santa_Fe_-_stierch.jpeg",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0"
+},
+"hat": {
+"f": "hat.jpg",
+"alt": "스텟슨 1950년 카우보이 햇",
+"by": "-oo0(GoldTrader)0oo-",
+"lic": "퍼블릭 도메인",
+"src": "https://commons.wikimedia.org/wiki/File:Stetson_cowboy_hat_1950.JPG"
+},
+"bandana": {
+"f": "bandana.jpg",
+"alt": "페이즐리 반다나 여러 색",
+"by": "Erkaha",
+"lic": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Bunte_Tuecher.jpg",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0"
+},
+"wallet": {
+"f": "wallet.jpg",
+"alt": "월렛 체인",
+"by": "神奈義忠",
+"lic": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Wallet_Chain.JPG",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0"
+},
+"suka": {
+"f": "suka.jpg",
+"alt": "자수 스카잔",
+"by": "Quercus acuta",
+"lic": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:%22Sukajan%22%28Japanese_souvenir_jacket%29_-_01.jpg",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0"
+},
+"bean": {
+"f": "bean.jpg",
+"alt": "엘엘빈 빈 부츠",
+"by": "Tom Fish · geo.fish · Fish Eye",
+"lic": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:BeanBoots.jpg",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0"
+},
+"allstar": {
+"f": "allstar.jpg",
+"alt": "검정 컨버스 올스타",
+"by": "Jon Oakley from Eaglescliffe, England",
+"lic": "CC BY 2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Black_Chuck_Taylors.jpg",
+"lu": "https://creativecommons.org/licenses/by/2.0"
+},
+"t3": {
+"f": "t3.jpg",
+"alt": "리바이스 트러커 재킷",
+"by": "ajay_suresh",
+"lic": "CC BY 2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Denim_Jacket_%2851079649933%29.jpg",
+"lu": "https://creativecommons.org/licenses/by/2.0",
+"ref": "현행 트러커 재킷"
+},
+"silver": {
+"f": "silver.jpg",
+"alt": "나바호 터키석 볼로타이",
+"by": "Markus Bärlocher",
+"lic": "퍼블릭 도메인",
+"src": "https://commons.wikimedia.org/wiki/File:Bolotie_Navajo.jpg",
+"ref": "볼로타이"
+},
+"westsh": {
+"f": "westsh.jpg",
+"alt": "웨스턴 셔츠 등판 요크와 자수",
+"by": "Coastal Elite from Halifax, Canada",
+"lic": "CC BY-SA 2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Western_Cowboy_Shirt_%2831066048383%29.jpg",
+"lu": "https://creativecommons.org/licenses/by-sa/2.0"
+},
+"hickory": {
+"f": "hickory.jpg",
+"alt": "오시코시 오버롤 1927년 광고",
+"by": "Oshkosh Overall Co. (advertiser); copywriter and artist unkn",
+"lic": "퍼블릭 도메인",
+"src": "https://commons.wikimedia.org/wiki/File:OshKosh_B%27Gosh_overalls_advertisement%2C_The_Carpenter%2C_September_1927.jpg",
+"ref": "1927년 오시코시 오버롤 광고",
+"pos": "top"
+},
+"g9": {
+"f": "g9.jpg",
+"alt": "해링턴 재킷",
+"by": "ajay_suresh",
+"lic": "CC BY 2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Harrington_Jacket_%2851079649513%29.jpg",
+"lu": "https://creativecommons.org/licenses/by/2.0",
+"ref": "해링턴 재킷"
+}
+};
+const credit=id=>{const f=PHOTO[id];return f?`<p class="cr">${f.ref?`<b>참고 사진(${esc(f.ref)})</b> · `:''}사진: <a href="${esc(f.src)}" target="_blank" rel="noopener">${esc(f.by)}</a> · ${f.lu?`<a href="${esc(f.lu)}" target="_blank" rel="noopener">${esc(f.lic)}</a>`:esc(f.lic)}</p>`:''};
 function pic(id){
+  const f=PHOTO[id];if(f)return `<div class="pic ph"><img src="photos/${f.f}" alt="${esc(f.alt)}" loading="lazy" decoding="async"${f.pos?` style="object-position:${f.pos}"`:''}></div>`;
   const v=V[id];if(!v)return'';
   const body=v[0]==='t'?top(v[1]):v[0]==='p'?pants(v[1]):v[0]==='b'?boot(v[1]):misc[v[1]](v[2]);
   return `<div class="pic"><svg viewBox="0 0 120 112" aria-hidden="true">${body}</svg></div>`;
 }
-const CC={DE:'#444',HK:'#6a3d7a',KR:'#1f6f5c',CN:'#9a6b12',JP:'#b8281c',US:'#2f4a78',UK:'#3d4a28',FR:'#5a3a26',CA:'#7a4a28'};
+const CC={SE:'#2a5f86',DE:'#444',HK:'#6a3d7a',KR:'#1f6f5c',CN:'#9a6b12',JP:'#b8281c',US:'#2f4a78',UK:'#3d4a28',FR:'#5a3a26',CA:'#7a4a28'};
 const patch=(n,co)=>{const ini=n.replace(/^The /,'').replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
   return `<svg class="patch" viewBox="0 0 64 44" aria-hidden="true"><rect x="2" y="2" width="60" height="40" rx="6" fill="${CC[co]}"/><rect x="6" y="6" width="52" height="32" rx="4" fill="none" stroke="#f4efe3" stroke-width="1.4" stroke-dasharray="3 2.5"/><text x="32" y="29" text-anchor="middle" style="font-family:var(--disp)" font-weight="800" font-size="20" fill="#f4efe3">${esc(ini)}</text></svg>`};
 
@@ -534,11 +850,11 @@ const ICATS=['밀리터리','데님','워크','웨스턴','부츠·악세사리'
 function renderItems(){
   const q=document.getElementById('qi').value.trim(),c=state.ci;
   const list=[...ITEMS].sort((a,b)=>(a.y||9999)-(b.y||9999)).filter(i=>(c==='전체'||i.c===c||(c==='★ 즐겨찾기'&&isFav('i:'+i.id)))&&match(q,i.n,i.k,i.c,i.e,i.o,i.s,i.p.join(' '),i.r.join(' ')));
-  document.getElementById('gi').innerHTML=list.length?list.map(i=>`<article class="card" id="it-${i.id}">${pic(i.id)}
+  document.getElementById('gi').innerHTML=list.length?list.map(i=>`<article class="card" id="it-${i.id}">${pic(i.id)}${credit(i.id)}
     <div class="meta"><span class="tag r">${esc(i.c)}</span><span class="tag">${esc(i.e)}</span><span>${esc(i.o)}</span></div>
     <h3>${esc(i.k)} <span style="color:var(--mute);font-weight:500">${esc(i.n)}</span></h3>
     <p>${esc(i.s)}</p><ul>${i.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-    <p class="rep">복각: ${esc(i.r.join(', '))}</p>${used(i.r[0]+' '+i.n)}<div class="row"><span><a class="lnk" href="${P(i.n+' vintage')}" target="_blank" rel="noopener">핀터레스트 사진 ↗</a> &nbsp;<a class="lnk" href="${G(i.n).replace('search?','search?tbm=isch&')}" target="_blank" rel="noopener">이미지 검색 ↗</a></span>${starBtn('i:'+i.id)}</div></article>`).join(''):'<div class="empty">조건에 맞는 아이템이 없습니다.</div>';
+    <p class="rep">복각: ${esc(i.r.join(', '))}</p>${used(UQ[i.id]||i.k,(BN[nk(i.r[0])]&&!i.n.includes(i.r[0])?i.r[0]+' ':'')+i.n)}<div class="row"><span><a class="lnk" href="${P(i.n+' vintage')}" target="_blank" rel="noopener">핀터레스트 사진 ↗</a> &nbsp;<a class="lnk" href="${G(i.n).replace('search?','search?tbm=isch&')}" target="_blank" rel="noopener">이미지 검색 ↗</a></span>${starBtn('i:'+i.id)}</div></article>`).join(''):'<div class="empty">조건에 맞는 아이템이 없습니다.</div>';
 }
 chips('ci',ICATS,'ci',renderItems);
 document.getElementById('qi').oninput=renderItems;
@@ -547,10 +863,10 @@ document.getElementById('qi').oninput=renderItems;
 const BC=['한국','일본','중국','미국','유럽·기타','데님','밀리터리','워크','부츠','웨스턴'];
 function renderBrands(){
   const q=document.getElementById('qb').value.trim(),c=state.cb;
-  const ok=b=>{const [n,k,co,t]=b;if(c==='전체')return true;if(c==='★ 즐겨찾기')return isFav('b:'+n);if(c==='한국')return co==='KR';if(c==='중국')return co==='CN';if(c==='일본')return co==='JP';if(c==='미국')return co==='US';if(c==='유럽·기타')return ['UK','FR','CA','DE','HK'].includes(co);return t.includes(c)||(c==='부츠'&&t.includes('부츠'))};
+  const ok=b=>{const [n,k,co,t]=b;if(c==='전체')return true;if(c==='★ 즐겨찾기')return isFav('b:'+n);if(c==='한국')return co==='KR';if(c==='중국')return co==='CN';if(c==='일본')return co==='JP';if(c==='미국')return co==='US';if(c==='유럽·기타')return ['UK','FR','CA','DE','HK','SE'].includes(co);return t.includes(c)||(c==='부츠'&&t.includes('부츠'))};
   const list=BRANDS.filter(b=>ok(b)&&match(q,...b,CN[b[2]]));
   document.getElementById('gb').innerHTML=list.length?list.map(([n,k,co,t,d])=>`<article class="card"><div class="bh">${patch(n,co)}<div class="meta"><span class="tag r">${esc(CN[co])}</span><span class="tag">${esc(t)}</span></div></div>
-    <h3>${esc(k)} <span style="color:var(--mute);font-weight:500">${esc(n)}</span></h3><p>${esc(d)}</p>${whereHtml(n)}${used(n)}
+    <h3>${esc(k)} <span style="color:var(--mute);font-weight:500">${esc(n)}</span></h3><p>${esc(d)}</p>${whereHtml(n)}${used(k,n)}
     <div class="row"><span><a class="lnk" href="${G(n)}" target="_blank" rel="noopener">검색 ↗</a> &nbsp;<a class="lnk" href="${P(n)}" target="_blank" rel="noopener">핀터레스트 ↗</a></span>${starBtn('b:'+n)}</div></article>`).join(''):'<div class="empty">조건에 맞는 브랜드가 없습니다.</div>';
 }
 chips('cb',BC,'cb',renderBrands);
@@ -573,6 +889,22 @@ document.getElementById('gs').addEventListener('click',e=>{const d=e.target.clos
 document.getElementById('addf').addEventListener('submit',e=>{e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
   const u=v('au');mine.push({g:v('ar'),n:v('an'),u:/^https?:\/\//.test(u)?u:'',a:'',b:v('ad'),m:'내가 추가한 샵'});save();e.target.reset();state.cs='전체';chips('cs',SG,'cs',renderShops);renderShops()});
+
+const LIST=[["버즈릭슨 N-1 데모텍스 덱 재킷", "42", 0, "https://fruitsfamily.com/product/7s2s6"], ["리얼맥코이 피코트", "38", 505000, "https://fruitsfamily.com/product/7lb24"], ["리얼맥코이 MA-1", "XL", 0, "https://fruitsfamily.com/product/7tg5y"], ["리얼맥코이 부코 스웨트 블랙", "L", 128000, "https://fruitsfamily.com/product/7tp57"], ["리얼맥코이 스웨트셔츠", "", 80000, "https://fruitsfamily.com/product/7t5j4"], ["슈가케인 1953 타입2 데님 재킷 SC11953", "44", 210000, "https://fruitsfamily.com/product/7u6k7"], ["풀카운트 1세대 데님 재킷", "44", 350000, "https://fruitsfamily.com/product/7r91k"], ["웨어하우스 데님 재킷", "", 0, "https://fruitsfamily.com/product/6nc1s"], ["레드윙 875 목토", "41D", 320000, "https://fruitsfamily.com/product/6tork"], ["레드윙 875", "7.5D", 170000, "https://fruitsfamily.com/product/7bdom"], ["레드윙 875 목토", "8D", 140000, "https://fruitsfamily.com/product/7tht9"], ["프리휠러스 BAKEHEAD 셔츠 인디고 체크", "", 160000, "https://m.bunjang.co.kr/products/67439508"]];
+const REV=[["리얼맥코이", "타이푼: 리얼맥코이 B-3 무스탕 리뷰", "B-3 실물 리뷰.", "https://www.youtube.com/watch?v=1Sjw0NfLsGc"], ["브랜드", "아메카지 브랜드 티어표", "리바이스부터 RRL까지 33개 브랜드 비교.", "https://www.youtube.com/watch?v=QvSX8Cmbubc"], ["브랜드", "곤조 Tv: 레플리카 브랜드 총정리 vol.2", "토이즈맥코이, 페로우즈, 프리휠러스의 계보.", "https://www.youtube.com/watch?v=EvngYOxpzYg"], ["브론슨", "브론슨 탱커 재킷·MA-1 리뷰", "저가 복각 대안 확인용.", "https://www.youtube.com/watch?v=X5D8STu09WU"], ["레드윙", "레드윙 아이언레인저 8111 언박싱", "입문용 부츠 소개.", "https://www.youtube.com/watch?v=5IdKmw9GDno"], ["레드윙", "폴서울: 아이언 레인저 리뷰", "구조, 착화감, 단점.", "https://www.youtube.com/watch?v=1JCMrSMEb30"], ["부츠", "레드윙으로 부츠 입문 하지 마라", "가격대별 다른 부츠를 권하는 반대 의견.", "https://www.youtube.com/watch?v=7Ha9viKyNfc"], ["버즈릭슨", "모드맨 구매 후기", "180cm·77kg 구매자가 40 사이즈를 선택한 후기.", "https://mode-man.com/article/review/4/23631/"]];
+/* Used and reviews */
+const EN={};BRANDS.forEach(b=>EN[b[1]]=b[0]);
+const toEn=q=>{const h=Object.keys(EN).filter(k=>q.includes(k)).sort((a,b)=>b.length-a.length)[0];return h?q.replace(h,EN[h]):q};
+const btns=(L,...a)=>L.map(([l,f])=>`<a class="btn bl2" href="${esc(f(...a))}" target="_blank" rel="noopener">${l} ↗</a>`).join('');
+function renderUsed(){const q=document.getElementById('qu').value.trim(),w=q||'버즈릭슨';
+  document.getElementById('uf').innerHTML=btns(U,w,toEn(w));
+  const T=q.toLowerCase().split(/\s+/).filter(Boolean),L=LIST.filter(x=>T.every(t=>x[0].toLowerCase().includes(t)));
+  document.getElementById('gu').innerHTML=L.length?L.map(([n,z,c,u])=>`<article class="card"><div class="meta"><span class="tag r">${u.includes('bunjang')?'번개장터':'후루츠패밀리'}</span>${z?`<span class="tag">사이즈 ${esc(z)}</span>`:''}</div><h3>${esc(n)}</h3><p>${c?c.toLocaleString('ko-KR')+'원':'가격은 링크에서 확인'}</p><div class="row">${ln('매물 보기',u)}</div></article>`).join(''):'<div class="empty">확인해 둔 매물이 없습니다. 위 버튼으로 현재 매물을 검색해 보세요.</div>'}
+function renderRev(){const q=document.getElementById('qr').value.trim();
+  document.getElementById('rf').innerHTML=btns(RV,q||'아메카지');
+  const T=q.toLowerCase().split(/\s+/).filter(Boolean),L=REV.filter(x=>T.every(t=>x.join(' ').toLowerCase().includes(t)));
+  document.getElementById('gr').innerHTML=L.length?L.map(([b,t,p,u])=>`<article class="nitem"><div class="ndate">${esc(b)}</div><div><h3>${ln(esc(t),u)}</h3><p>${esc(p)}</p></div></article>`).join(''):'<div class="empty">골라 둔 후기가 없습니다. 위 버튼으로 검색해 보세요.</div>'}
+document.getElementById('qu').oninput=renderUsed;document.getElementById('qr').oninput=renderRev;renderUsed();renderRev();
 
 /* News */
 document.getElementById('gn').innerHTML=NEWS.map(([d,t,p,u])=>`<article class="nitem"><div class="ndate">${esc(d)}</div><div><h3><a class="lnk" style="color:inherit" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a></h3><p>${esc(p)}</p></div></article>`).join('');
@@ -609,7 +941,7 @@ tl.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.
 tl.addEventListener('keydown',e=>{const g=e.target.closest('[data-go]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(g.dataset.go)}});
 
 /* Router */
-const SECS=['heritage','items','brands','shops','news'];
+const SECS=['heritage','items','brands','shops','used','reviews','news'];
 function route(){
   const h=location.hash.slice(1),cur=SECS.includes(h)?h:'heritage';
   SECS.forEach(s=>document.getElementById('s-'+s).classList.toggle('on',s===cur));
